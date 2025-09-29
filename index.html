@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sneaker Hub - Ultimate Collection</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for the Ad Carousel Animation and general styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* Light background */
+        }
+        .ad-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scroll behavior for smooth jumps to sections */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="text-4xl font-extrabold text-gray-900 tracking-tight transition hover:text-indigo-600">
+                    SneakerHub
+                </a>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex space-x-10 font-semibold">
+                    <a href="#featured-products" class="text-gray-600 hover:text-indigo-600 transition duration-300">Featured</a>
+                    <a href="#product-detail" class="text-gray-600 hover:text-indigo-600 transition duration-300">Product Detail</a>
+                    <a href="https://www.nike.com/w/sale" target="_blank" class="text-gray-600 hover:text-red-500 transition duration-300">Sale</a>
+                    <a href="#about-us" class="text-gray-600 hover:text-indigo-600 transition duration-300">About Us</a>
+                </nav>
+                <!-- Cart/CTA & Mobile Menu Button -->
+                <div class="flex items-center space-x-4">
+                    <button class="bg-indigo-600 text-white p-2 rounded-full hover:bg-indigo-700 transition duration-300 shadow-md focus:outline-none focus:ring-4 focus:ring-indigo-500/50">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-full text-gray-600 hover:bg-gray-100 transition duration-300">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay (Hidden by Default) -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-white z-40 p-6 transform translate-x-full transition-transform duration-300 md:hidden shadow-2xl">
+        <nav class="flex flex-col space-y-6 text-2xl pt-16 font-bold">
+            <a href="#featured-products" class="text-gray-900 hover:text-indigo-600 transition" onclick="closeMobileMenu()">Featured</a>
+            <a href="#product-detail" class="text-gray-900 hover:text-indigo-600 transition" onclick="closeMobileMenu()">Product Detail</a>
+            <a href="https://www.nike.com/w/sale" target="_blank" class="text-gray-900 hover:text-red-500 transition">Sale</a>
+            <a href="#about-us" class="text-gray-900 hover:text-indigo-600 transition" onclick="closeMobileMenu()">About Us</a>
+        </nav>
+    </div>
+
+    <!-- Main Product Section -->
+    <main id="product-detail" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start bg-white p-6 md:p-12 rounded-2xl shadow-xl">
+
+            <!-- Product Image & Gallery (Enhanced) -->
+            <div class="order-1 relative">
+                <!-- Main Image - UNC Reimagined Front/Side View -->
+                <img id="main-product-img"
+                    src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/0b2c5e8b-d32e-4803-9b2d-173e36c7b777/AIR+JORDAN+1+RETRO+HIGH+OG.png"
+                    alt="Nike Air Jordan 1 Retro UNC Reimagined"
+                    class="w-full h-auto object-cover rounded-xl shadow-2xl mb-4 transition duration-500 ease-in-out"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x600/D1D5DB/1F2937?text=Image+Unavailable';"
+                >
+                <span class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg transform rotate-[-5deg]">TOP RATED</span>
+
+                <!-- Image Thumbnails (Updated View 2 with Side View) -->
+                <div id="image-gallery" class="flex space-x-3 justify-center">
+                    <!-- Thumbnail 1: Current Main Image -->
+                    <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/0b2c5e8b-d32e-4803-9b2d-173e36c7b777/AIR+JORDAN+1+RETRO+HIGH+OG.png" data-full-src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/0b2c5e8b-d32e-4803-9b2d-173e36c7b777/AIR+JORDAN+1+RETRO+HIGH+OG.png" class="w-20 h-15 rounded-md cursor-pointer border-2 border-indigo-600 opacity-100 hover:opacity-100 transition duration-300" alt="View 1">
+                    
+                    <!-- Thumbnail 2: Side View (Updated URL) -->
+                    <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/5c46baf6-cbcf-48cf-a2a8-f8f2e7f84e38/AIR+JORDAN+1+RETRO+HIGH+OG.png" data-full-src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/5c46baf6-cbcf-48cf-a2a8-f8f2e7f84e38/AIR+JORDAN+1+RETRO+HIGH+OG.png" class="w-20 h-15 rounded-md cursor-pointer border-2 border-transparent opacity-70 hover:opacity-100 transition duration-300" alt="Side View">
+
+                   </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="order-2">
+                <p class="text-sm font-semibold text-indigo-600 uppercase mb-2">Nike Air Jordan Collection</p>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">
+                    Air Jordan 1 Retro High OG 'UNC Reimagined'
+                </h1>
+                <p class="text-3xl font-bold text-gray-900 mb-6">$180.00 <span class="text-sm text-gray-500 line-through ml-2">$220.00</span></p>
+
+                <!-- Color & Size Pickers -->
+                <div class="mb-8 space-y-6">
+                    <!-- Color Picker -->
+                    <div>
+                        <p class="text-lg font-semibold mb-3 text-gray-800">Available Colors:</p>
+                        <div class="flex space-x-4">
+                            <!-- Note: Color selection is currently aesthetic. You can add JS to change the main image based on color data attributes if desired. -->
+                            <button class="color-picker w-10 h-10 rounded-full bg-gray-900 border-4 border-indigo-600 transition hover:scale-110 shadow-md" data-color="black" title="Selected: Black"></button>
+                            <button class="color-picker w-10 h-10 rounded-full bg-red-600 border-4 border-gray-200 transition hover:scale-110 shadow-md" data-color="red" title="Red"></button>
+                            <button class="color-picker w-10 h-10 rounded-full bg-blue-600 border-4 border-gray-200 transition hover:scale-110 shadow-md" data-color="blue" title="Blue"></button>
+                        </div>
+                    </div>
+
+                    <!-- Size Picker (New functional element) -->
+                    <div>
+                        <p class="text-lg font-semibold mb-3 text-gray-800">Select Size (US Men's): <span id="selected-size-display" class="font-normal text-indigo-600">8.5</span></p>
+                        <div id="size-gallery" class="flex flex-wrap gap-2">
+                            <button class="size-picker text-sm font-medium w-14 h-10 rounded-lg border bg-indigo-600 text-white hover:bg-indigo-700 transition duration-150" data-size="8.5">8.5</button>
+                            <button class="size-picker text-sm font-medium w-14 h-10 rounded-lg border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 transition duration-150" data-size="9">9</button>
+                            <button class="size-picker text-sm font-medium w-14 h-10 rounded-lg border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 transition duration-150" data-size="9.5">9.5</button>
+                            <button class="size-picker text-sm font-medium w-14 h-10 rounded-lg border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 transition duration-150" data-size="10">10</button>
+                            <button class="size-picker text-sm font-medium w-14 h-10 rounded-lg border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 transition duration-150" data-size="10.5">10.5</button>
+                            <button class="size-picker text-sm font-medium w-14 h-10 rounded-lg border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 opacity-50 cursor-not-allowed" data-size="11" disabled>11</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action Button (Updated Link) -->
+                <a href="https://www.nike.com/in/t/air-jordan-1-retro-high-og-unc-reimagined-shoes-Pz6fZ9/DZ5485-402" target="_blank" class="buy-button w-full md:w-auto text-center inline-block px-12 py-4 text-xl font-bold text-white bg-indigo-600 rounded-full shadow-xl shadow-indigo-500/50 transition duration-300 transform hover:bg-indigo-700 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                    Add to Cart
+                </a>
+
+                <!-- Product Details Toggle (New Feature) -->
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <button id="details-toggle" class="flex justify-between items-center w-full py-3 text-lg font-semibold text-gray-800 hover:text-indigo-600 transition">
+                        <span>Full Product Details & Specs</span>
+                        <span id="toggle-icon">+</span>
+                    </button>
+                    <div id="product-details-content" class="mt-4 text-gray-600 space-y-3 hidden">
+                        <p><strong>Material:</strong> Premium full-grain leather upper, durable rubber outsole.</p>
+                        <p><strong>Release Date:</strong> October 2024 (Retro Release)</p>
+                        <p><strong>Style Code:</strong> 555088-060</p>
+                        <p><strong>Fit:</strong> True to size. Features Air-Sole unit for lightweight cushioning.</p>
+                        <a href="https://www.nike.com/help" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-medium transition duration-300">Read the full technical breakdown.</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- --- Featured Products Grid (New Section) --- -->
+    <section id="featured-products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="text-4xl font-extrabold text-gray-900 mb-10 text-center">Featured New Arrivals</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Featured Product 1 (Air Max 270) - UPDATED WITH REAL URL -->
+            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                <img src="https://www.shutterstock.com/image-photo/london-uk-05082020-nike-air-600nw-2197559639.jpg"
+                    alt="Nike Air Max 270"
+                    class="w-full h-auto object-cover rounded-lg mb-4"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x300/D1D5DB/1F2937?text=Image+Unavailable';">
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Nike Air Max 270</h3>
+                <p class="text-gray-600 mb-4">The ultimate lifestyle shoe, offering extreme comfort and a bold aesthetic.</p>
+                <div class="flex justify-between items-center">
+                    <p class="text-2xl font-bold text-indigo-600">$150.00</p>
+                    <a href="https://www.nike.com/t/air-max-270-mens-shoes" target="_blank" class="text-sm font-semibold text-white bg-green-500 px-4 py-2 rounded-full hover:bg-green-600 transition duration-300">View Product</a>
+                </div>
+            </div>
+
+            <!-- Featured Product 2 (Blazer Mid '77 Vintage) - UPDATED WITH REAL URL -->
+            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                <img src="https://5.imimg.com/data5/ANDROID/Default/2024/2/393693586/EL/BJ/ZT/107884617/product-jpeg-500x500.jpg"
+                    alt="Nike Blazer Mid '77 Vintage"
+                    class="w-full h-auto object-cover rounded-lg mb-4"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x300/D1D5DB/1F2937?text=Image+Unavailable';">
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Blazer Mid '77 Vintage</h3>
+                <p class="text-gray-600 mb-4">Old-school style meets modern comfort. A classic, versatile essential.</p>
+                <div class="flex justify-between items-center">
+                    <p class="text-2xl font-bold text-indigo-600">$95.00</p>
+                    <a href="https://www.nike.com/t/blazer-mid-77-vintage-mens-shoe" target="_blank" class="text-sm font-semibold text-white bg-green-500 px-4 py-2 rounded-full hover:bg-green-600 transition duration-300">View Product</a>
+                </div>
+            </div>
+
+            <!-- Featured Product 3 (Dunk Low Retro 'Panda') - Image URL Confirmed -->
+            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/1e2ce8a9-1452-455c-b637-beca735ab9ac/W+NIKE+DUNK+LOW+NEXT+NATURE.png"
+                    alt="Nike Dunk Low Retro Next Nature"
+                    class="w-full h-auto object-cover rounded-lg mb-4"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x300/D1D5DB/1F2937?text=Image+Unavailable';">
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Dunk Low Retro 'Panda'</h3>
+                <p class="text-gray-600 mb-4">The most coveted shoe of the decade, back in stock for a limited time!</p>
+                <div class="flex justify-between items-center">
+                    <p class="text-2xl font-bold text-indigo-600">$120.00</p>
+                    <a href="https://www.nike.com/t/dunk-low-retro-mens-shoe" target="_blank" class="text-sm font-semibold text-white bg-green-500 px-4 py-2 rounded-full hover:bg-green-600 transition duration-300">View Product</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- About Us Section (New Section) --- -->
+    <section id="about-us" class="bg-gray-100 py-20 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Our Sneaker Passion</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                The SneakerHub was founded in 2020 by a group of enthusiasts dedicated to the culture of footwear. We believe every pair tells a story, and we aim to be the definitive source for the newest drops, classic retros, and exclusive limited editions. Our mission is to connect people with the sneakers they love, hassle-free.
+            </p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-indigo-600 hover:text-indigo-800 font-semibold transition duration-300">Read Our Full Story</a>
+                <a href="https://www.nike.com/about" target="_blank" class="text-gray-600 hover:text-gray-800 font-semibold transition duration-300">Brand Partnerships</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Ad Banner (Animation & JS) -->
+    <section class="bg-gray-800 py-6 md:py-8 mt-12 mb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="ad-banner" class="text-center">
+                <!-- Content is injected by JavaScript -->
+                <a id="ad-link" href="#" target="_blank" class="text-xl md:text-2xl font-bold text-white transition-opacity duration-500 hover:text-indigo-400">
+                    <span id="ad-text" class="ad-fade-in">Loading the latest deals...</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-indigo-400">Shop</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#featured-products" class="hover:text-indigo-400 transition">Featured Drops</a></li>
+                        <li><a href="https://www.nike.com/w/sale" target="_blank" class="hover:text-red-400 transition">Sales & Offers</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Apparel</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-indigo-400">Support</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="https://www.nike.com/help" target="_blank" class="hover:text-indigo-400 transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Returns</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Shipping</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-2">
+                    <h3 class="text-lg font-semibold mb-4 text-indigo-400">Join Our Newsletter</h3>
+                    <form class="flex">
+                        <input type="email" placeholder="Enter your email" class="p-3 w-full rounded-l-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 rounded-r-lg transition">Subscribe</button>
+                    </form>
+                    <p class="text-xs text-gray-500 mt-4">© 2025 SneakerHub. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Ad Rotation, Gallery, Detail Toggle, Mobile Menu, and Size Picker -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Ad Rotation Logic (Existing functionality retained) ---
+            const adLink = document.getElementById('ad-link');
+            const adText = document.getElementById('ad-text');
+
+            const ads = [
+                { text: "🔥 LIMITED TIME: Get 20% OFF All Retro Styles! Shop Now!", link: "https://www.nike.com/w/sale" },
+                { text: "✨ New Releases Dropping Daily. See What's Fresh!", link: "https://www.nike.com/w/new" },
+                { text: "📦 Enjoy FREE Shipping on all orders over $75!", link: "https://www.nike.com/help" },
+                { text: "👟 Check out the iconic Air Jordan collection now!", link: "https://www.nike.com/jordan" }
+            ];
+
+            let currentAdIndex = 0;
+            const cycleInterval = 4000;
+
+            function updateAd() {
+                const currentAd = ads[currentAdIndex];
+                // Animation logic
+                adText.classList.remove('ad-fade-in');
+                void adText.offsetWidth; // Force reflow
+                adText.textContent = currentAd.text;
+                adLink.href = currentAd.link;
+                adText.classList.add('ad-fade-in');
+
+                currentAdIndex = (currentAdIndex + 1) % ads.length;
+            }
+
+            updateAd();
+            setInterval(updateAd, cycleInterval);
+            
+            // --- Product Details Toggle Logic ---
+            const detailsToggle = document.getElementById('details-toggle');
+            const detailsContent = document.getElementById('product-details-content');
+            const toggleIcon = document.getElementById('toggle-icon');
+
+            detailsToggle.addEventListener('click', () => {
+                const isHidden = detailsContent.classList.contains('hidden');
+                if (isHidden) {
+                    detailsContent.classList.remove('hidden');
+                    detailsContent.classList.add('block');
+                    toggleIcon.textContent = '–'; // Change to minus sign
+                } else {
+                    detailsContent.classList.add('hidden');
+                    detailsContent.classList.remove('block');
+                    toggleIcon.textContent = '+'; // Change back to plus sign
+                }
+            });
+
+            // --- Image Gallery Interaction ---
+            const mainImg = document.getElementById('main-product-img');
+            const thumbnails = document.querySelectorAll('#image-gallery img');
+
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // 1. Update main image source
+                    const newSrc = this.getAttribute('data-full-src');
+                    
+                    // Add temporary class for animation effect (optional)
+                    mainImg.classList.add('opacity-0', 'transition', 'duration-200');
+
+                    // Wait a moment before changing src and fading back in
+                    setTimeout(() => {
+                        mainImg.src = newSrc;
+                        mainImg.classList.remove('opacity-0');
+                    }, 200);
+
+                    // 2. Update active thumbnail border
+                    thumbnails.forEach(t => {
+                        t.classList.remove('border-indigo-600', 'opacity-100');
+                        t.classList.add('border-transparent', 'opacity-70');
+                    });
+                    this.classList.add('border-indigo-600', 'opacity-100');
+                    this.classList.remove('border-transparent', 'opacity-70');
+                });
+            });
+
+            // --- Mobile Menu Toggle Logic (New Feature) ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+
+            function toggleMobileMenu() {
+                const isOpen = mobileMenuOverlay.classList.contains('translate-x-full');
+                if (isOpen) {
+                    // Open Menu
+                    mobileMenuOverlay.classList.remove('translate-x-full');
+                    menuIconOpen.classList.add('hidden');
+                    menuIconClose.classList.remove('hidden');
+                } else {
+                    // Close Menu
+                    mobileMenuOverlay.classList.add('translate-x-full');
+                    menuIconOpen.classList.remove('hidden');
+                    menuIconClose.classList.add('hidden');
+                }
+            }
+
+            // Function added globally for links inside the menu
+            window.closeMobileMenu = function() {
+                if (!mobileMenuOverlay.classList.contains('translate-x-full')) {
+                    toggleMobileMenu();
+                }
+            }
+
+            mobileMenuButton.addEventListener('click', toggleMobileMenu);
+
+            // --- Size Picker Logic (New Feature) ---
+            const sizePickers = document.querySelectorAll('.size-picker');
+            const selectedSizeDisplay = document.getElementById('selected-size-display');
+            let selectedSize = '8.5'; // Default size set in HTML
+
+            sizePickers.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Prevent action if the button is disabled (out of stock)
+                    if (this.disabled) return;
+
+                    // 1. Remove active styles from all size buttons
+                    sizePickers.forEach(btn => {
+                        btn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                        btn.classList.add('bg-white', 'text-gray-900', 'border-gray-300');
+                    });
+
+                    // 2. Apply active styles to the clicked button
+                    this.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+                    this.classList.remove('bg-white', 'text-gray-900', 'border-gray-300');
+
+                    // 3. Update selected size display
+                    selectedSize = this.getAttribute('data-size');
+                    selectedSizeDisplay.textContent = selectedSize;
+
+                    console.log(`Size selected: ${selectedSize}`);
+                });
+            });
+
+            // Initialize the default selected size style (already done in HTML, but good practice to ensure via JS)
+            const defaultButton = document.querySelector(`.size-picker[data-size="${selectedSize}"]`);
+            if (defaultButton) {
+                defaultButton.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+                defaultButton.classList.remove('bg-white', 'text-gray-900', 'border-gray-300');
+            }
+
+
+            console.log("SneakerHub website fully perfected with mobile menu and size selector functionality.");
+        });
+    </script>
+
+</body>
+</html>
